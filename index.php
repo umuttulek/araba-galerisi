@@ -1,54 +1,70 @@
 <?php
-// Vitrin: herkes görebilir. Marka/model arama ve 3 sıralama seçeneği sunar.
+// Vitrin: herkes görebilir. str_contains + mb_strtolower ile arama ve usort ile sıralama yapar.
 require 'baglanti.php';
 $baslik = 'Galerideki arabalar';
 
-$siralaSecenekleri = [
-    'yeni'         => ['etiket' => 'En yeni eklenenler',      'sql' => 'eklenme DESC, id DESC'],
-    'fiyat_artan'  => ['etiket' => 'Fiyat: Ucuzdan pahalıya', 'sql' => 'fiyat ASC, id DESC'],
-    'fiyat_azalan' => ['etiket' => 'Fiyat: Pahalıdan ucuza',  'sql' => 'fiyat DESC, id DESC'],
-];
-
 $ara    = trim($_GET['ara'] ?? '');
-$sirala = $_GET['sirala'] ?? 'yeni';
-if (!isset($siralaSecenekleri[$sirala])) {
-    $sirala = 'yeni';
+$sirala = $_GET['sirala'] ?? '';
+$izinliSiralamalar = ['fiyat', 'yil', 'marka'];
+if (!in_array($sirala, $izinliSiralamalar, true)) {
+    $sirala = '';
 }
-$orderBy = $siralaSecenekleri[$sirala]['sql'];
 
+$arabalar = $db->query('SELECT * FROM arabalar ORDER BY eklenme DESC, id DESC')->fetchAll();
+
+// ?ara=eg gelince yalnız marka ya da modelinde "eg" geçen arabaları filtrele
 if ($ara !== '') {
-    $sorgu = $db->prepare("SELECT * FROM arabalar WHERE marka LIKE ? OR model LIKE ? ORDER BY $orderBy");
-    $sorgu->execute(["%$ara%", "%$ara%"]);
-} else {
-    $sorgu = $db->query("SELECT * FROM arabalar ORDER BY $orderBy");
+    $aranan = mb_strtolower($ara, 'UTF-8');
+    $arabalar = array_values(array_filter($arabalar, function ($a) use ($aranan) {
+        $marka = mb_strtolower((string)$a['marka'], 'UTF-8');
+        $model = mb_strtolower((string)$a['model'], 'UTF-8');
+        return str_contains($marka, $aranan) || str_contains($model, $aranan);
+    }));
 }
-$arabalar = $sorgu->fetchAll();
+
+// Sıralama bağlantıları: ?sirala=fiyat, ?sirala=yil, ?sirala=marka → usort ile
+if ($sirala === 'fiyat') {
+    usort($arabalar, fn($x, $y) => (float)$x['fiyat'] <=> (float)$y['fiyat']);
+} elseif ($sirala === 'yil') {
+    usort($arabalar, fn($x, $y) => (int)$y['yil'] <=> (int)$x['yil']);
+} elseif ($sirala === 'marka') {
+    usort($arabalar, fn($x, $y) => strcmp(
+        mb_strtolower(bas_harf_buyut($x['marka']), 'UTF-8'),
+        mb_strtolower(bas_harf_buyut($y['marka']), 'UTF-8')
+    ));
+}
+
+function sirala_link($secim, $ara) {
+    $param = [];
+    if ($ara !== '') {
+        $param['ara'] = $ara;
+    }
+    $param['sirala'] = $secim;
+    return 'index.php?' . http_build_query($param);
+}
 
 require 'ust.php';
 ?>
-<form class="row g-2 mb-4" method="get">
-  <div class="col-md-6">
-    <input class="form-control" name="ara" value="<?= e($ara) ?>" placeholder="Marka veya model ara">
-  </div>
-  <div class="col-md-4">
-    <select class="form-select" name="sirala" aria-label="Sıralama" onchange="this.form.submit()">
-      <?php foreach ($siralaSecenekleri as $anahtar => $secenek): ?>
-        <option value="<?= e($anahtar) ?>" <?= $sirala === $anahtar ? 'selected' : '' ?>>
-          <?= e($secenek['etiket']) ?>
-        </option>
-      <?php endforeach; ?>
-    </select>
-  </div>
-  <div class="col-md-2 d-flex gap-2">
-    <button class="btn btn-primary flex-grow-1">Ara</button>
-    <?php if ($ara !== '' || $sirala !== 'yeni'): ?>
-      <a class="btn btn-outline-secondary" href="index.php">Temizle</a>
-    <?php endif; ?>
-  </div>
+<form class="d-flex gap-2 mb-3" method="get">
+  <input class="form-control" name="ara" value="<?= e($ara) ?>" placeholder="Marka veya model ara (örn: eg)">
+  <?php if ($sirala !== ''): ?>
+    <input type="hidden" name="sirala" value="<?= e($sirala) ?>">
+  <?php endif; ?>
+  <button class="btn btn-primary">Ara</button>
+  <?php if ($ara !== '' || $sirala !== ''): ?>
+    <a class="btn btn-outline-secondary" href="index.php">Temizle</a>
+  <?php endif; ?>
 </form>
 
+<div class="d-flex flex-wrap align-items-center gap-2 mb-4">
+  <span class="text-muted small">Sırala:</span>
+  <a class="btn btn-sm <?= $sirala === 'fiyat' ? 'btn-primary' : 'btn-outline-secondary' ?>" href="<?= e(sirala_link('fiyat', $ara)) ?>">Fiyata göre</a>
+  <a class="btn btn-sm <?= $sirala === 'yil' ? 'btn-primary' : 'btn-outline-secondary' ?>" href="<?= e(sirala_link('yil', $ara)) ?>">Yıla göre</a>
+  <a class="btn btn-sm <?= $sirala === 'marka' ? 'btn-primary' : 'btn-outline-secondary' ?>" href="<?= e(sirala_link('marka', $ara)) ?>">Markaya göre</a>
+</div>
+
 <?php if (!$arabalar): ?>
-  <div class="alert alert-info">Aradığınız kritere uygun araba yok.</div>
+  <div class="alert alert-info">Aradığınız araba yok</div>
 <?php endif; ?>
 
 <div class="row g-3">

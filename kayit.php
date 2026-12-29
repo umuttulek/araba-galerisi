@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $hatalar = kayit_hatalari($kadi, $eposta, $sifre);
 
-    if (kullanici_adi_gecerli_mi($kadi) && kullanici_adi_alinmis_mi($db, $kadi)) {
+    if (kullanici_adi_gecerli_mi($kadi) && uye_bul($db, $kadi)) {
         $hatalar[] = 'Bu kullanıcı adı alınmış.';
     }
 

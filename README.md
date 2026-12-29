@@ -4,7 +4,7 @@ PHP (PDO), MySQL ve Bootstrap 5 kullanılarak geliştirilmiş basit bir araba ga
 
 ## Özellikler
 
-- **Vitrin, Arama & Sıralama:** Ziyaretçiler galerideki tüm araçları listeleyebilir, marka veya modele göre arama yapabilir ve 3 seçenekle sıralayabilir (`En yeni eklenenler`, `Fiyat: Ucuzdan pahalıya`, `Fiyat: Pahalıdan ucuza`) (`index.php`).
+- **Vitrin, Arama & Sıralama:** Ziyaretçiler galerideki tüm araçları listeleyebilir, marka veya modele göre arama yapabilir (`str_contains` + `mb_strtolower`, örn. `?ara=eg`) ve 3 bağlantıyla (`?sirala=fiyat`, `?sirala=yil`, `?sirala=marka` — `usort`) sıralayabilir (`index.php`).
 - **Araç Detay Sayfası:** Seçilen aracın yıl, kilometre, yakıt türü, fiyat, fotoğraf ve açıklama bilgilerini görüntüler (`arac.php`).
 - **Üyelik Sistemi:** Yönetici hesabı oluşturma (`kayit.php`), oturum açma (`giris.php`) ve çıkış yapma (`cikis.php`).
 - **Yönetim Paneli (CRUD):** Giriş yapmış kullanıcılar yeni araç ekleyebilir, mevcut araçları düzenleyebilir ve silebilir (`yonetim.php`, `arac_ekle.php`, `arac_duzenle.php`, `arac_sil.php`).

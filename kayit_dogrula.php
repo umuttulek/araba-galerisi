@@ -117,13 +117,18 @@ function kayit_hatalari($kadi, $eposta, $sifre) {
     return $hatalar;
 }
 
-// Temizlenmiş kullanıcı adının veritabanında daha önce alınıp alınmadığını denetler.
-function kullanici_adi_alinmis_mi(PDO $db, $kadi) {
-    $kadi = kullanici_adi_temizle($kadi);
-    if ($kadi === '') {
+// Veritabanında verilen kullanıcı adını arar; bulursa satırı, bulamazsa false döndürür.
+function uye_bul(PDO $db, $kadi) {
+    $kadiTemiz = kullanici_adi_temizle($kadi);
+    if ($kadiTemiz === '') {
         return false;
     }
-    $sorgu = $db->prepare('SELECT id FROM kullanicilar WHERE kadi = ? LIMIT 1');
-    $sorgu->execute([$kadi]);
-    return $sorgu->fetch() !== false;
+    $sorgu = $db->prepare('SELECT * FROM kullanicilar WHERE kadi = ? LIMIT 1');
+    $sorgu->execute([$kadiTemiz]);
+    return $sorgu->fetch();
+}
+
+// Temizlenmiş kullanıcı adının veritabanında daha önce alınıp alınmadığını denetler.
+function kullanici_adi_alinmis_mi(PDO $db, $kadi) {
+    return uye_bul($db, $kadi) !== false;
 }
