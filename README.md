@@ -55,9 +55,11 @@ PHP (PDO), MySQL ve Bootstrap 5 kullanılarak geliştirilmiş basit bir araba ga
 | `yonetim.php` | Araç listesi, ekleme, düzenleme ve silme ekranı |
 | `arac_form.php` | Araç ekleme ve düzenleme için ortak form |
 | `arac_dogrula.php` | Araç form verilerini temizleme ve doğrulama (`arac_al_ve_dogrula()`) |
+| `araba_ekle.php` | Oturumla korunan karşılama sayfası (yalnız giriş yapanlara `"Merhaba, <kadi>!"` gösterir) |
 | `arac_ekle.php` | Yeni araç kaydı (`INSERT`) |
 | `arac_duzenle.php` | Mevcut aracı güncelleme (`SELECT` + `UPDATE`) |
 | `arac_sil.php` | Araç silme (`DELETE`, yalnızca `POST` isteği kabul eder) |
+| `testler.php` | Projedeki her fonksiyon için en az 2 test çalıştıran doğrulama sayfası (`31 / 31 ✓`) |
 
 ## Güvenlik ve Doğrulama Notları
 
@@ -101,3 +103,9 @@ Formun altında puana göre **Zayıf (0–2)**, **Orta (3–4)** veya **Güçlü
 - **Sonuç:** Kullanıcı adı `"ayse_34"` olarak temizlenir, şifre **Güçlü (5/5)** olarak onaylanır, kullanıcı veritabanına kaydedilir ve maskeli e-posta (`ay*********@ornek.com`) ile karşılanır.
 
 ![Deneme 4 - Başarılı kayıt ve maskeli e-postayla karşılama](screenshots/deneme-4-basarili.png)
+
+## Fonksiyon Testleri (`testler.php`)
+
+Projedeki 15 fonksiyonun her biri için en az iki test içeren `testler.php` sayfasında tüm `31 / 31` test başarıyla (`✓`) geçmektedir:
+
+![Fonksiyon Testleri - 31/31 Geçti](screenshots/testler.png)
