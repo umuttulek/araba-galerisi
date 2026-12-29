@@ -31,7 +31,7 @@ PHP (PDO), MySQL ve Bootstrap 5 kullanılarak geliştirilmiş basit bir araba ga
 3. **Veritabanını oluşturun:**
    - Tarayıcıda `http://localhost/phpmyadmin` adresini açın.
    - **SQL** sekmesine `veritabani.sql` dosyasının içeriğini yapıştırıp çalıştırın.
-   - Bu işlem `galeri_db` veritabanını, `kullanicilar` ve `arabalar` tablolarını ve 3 örnek aracı oluşturur.
+   - Bu işlem `galeri_db` veritabanını, `kullanicilar` ve `arabalar` tablolarını ve 9 örnek aracı oluşturur.
 4. **Veritabanı ayarlarını kontrol edin:**
    - Varsayılan bağlantı `baglanti.php` içinde `localhost`, kullanıcı `root`, şifre boş (`''`) olarak tanımlıdır. Farklı bir ortamda bu değerleri güncelleyin.
 5. **Uygulamayı açın:**
