@@ -29,18 +29,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $hatalar = kayit_hatalari($kadi, $eposta, $sifre);
 
+    if (kullanici_adi_gecerli_mi($kadi) && kullanici_adi_alinmis_mi($db, $kadi)) {
+        $hatalar[] = 'Bu kullanıcı adı alınmış.';
+    }
+
     if (count($hatalar) === 0) {
-        $var = $db->prepare('SELECT id FROM kullanicilar WHERE kadi = ?');
-        $var->execute([$kadi]);
-        if ($var->fetch()) {
-            $hatalar[] = 'Bu kullanıcı adı alınmış.';
-        } else {
+        try {
             $ekle = $db->prepare('INSERT INTO kullanicilar (kadi, eposta, sifre) VALUES (?, ?, ?)');
             $ekle->execute([$kadi, $eposta, password_hash($sifre, PASSWORD_DEFAULT)]);
             $hosgeldin = [
                 'kadi' => $kadi,
                 'maskeli_eposta' => eposta_maskele($eposta),
             ];
+        } catch (PDOException $e) {
+            if ($e->getCode() === '23000') {
+                $hatalar[] = 'Bu kullanıcı adı alınmış.';
+            } else {
+                throw $e;
+            }
         }
     }
 }
