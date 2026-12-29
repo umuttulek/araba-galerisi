@@ -13,6 +13,7 @@
     <div>
       <?php if (isset($_SESSION['kullanici_id'])): ?>
         <span class="text-white me-2">Merhaba, <?= e($_SESSION['kadi']) ?></span>
+        <a class="btn btn-sm btn-success" href="arac_ekle.php">+ Araba ekle</a>
         <a class="btn btn-sm btn-outline-light" href="yonetim.php">Yönetim</a>
         <a class="btn btn-sm btn-outline-warning" href="cikis.php">Çıkış</a>
       <?php else: ?>

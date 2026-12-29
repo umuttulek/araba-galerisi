@@ -27,6 +27,7 @@ require 'ust.php';
 ?>
 <h1>Giriş</h1>
 <?php if (isset($_GET['yeni'])): ?><div class="alert alert-success">Kayıt tamam, şimdi giriş yapın.</div><?php endif; ?>
+<?php if (isset($_GET['giris_gerekli'])): ?><div class="alert alert-warning">Bu sayfayı görmek için önce giriş yapın.</div><?php endif; ?>
 <?php if ($mesaj): ?><div class="alert alert-danger"><?= e($mesaj) ?></div><?php endif; ?>
 <form method="post" class="col-md-5">
   <input class="form-control mb-2" name="kadi" placeholder="Kullanıcı adı">
