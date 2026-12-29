@@ -28,10 +28,10 @@ require 'ust.php';
     <div class="col-md-4">
       <div class="card h-100">
         <?php if ($a['resim']): ?>
-          <img src="<?= e($a['resim']) ?>" class="card-img-top" alt="<?= e($a['marka'] . ' ' . $a['model']) ?>">
+          <img src="<?= e($a['resim']) ?>" class="card-img-top" alt="<?= e(bas_harf_buyut($a['marka']) . ' ' . $a['model']) ?>">
         <?php endif; ?>
         <div class="card-body">
-          <h5 class="card-title"><?= e($a['marka']) ?> <?= e($a['model']) ?></h5>
+          <h5 class="card-title"><?= e(bas_harf_buyut($a['marka'])) ?> <?= e($a['model']) ?></h5>
           <p class="card-text text-muted"><?= e($a['yil']) ?> · <?= number_format($a['km'], 0, ',', '.') ?> km · <?= e($a['yakit']) ?></p>
           <p class="fs-5 fw-bold"><?= number_format($a['fiyat'], 0, ',', '.') ?> ₺</p>
           <a href="arac.php?id=<?= (int)$a['id'] ?>" class="btn btn-outline-primary btn-sm">Ayrıntı</a>

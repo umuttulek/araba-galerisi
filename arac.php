@@ -12,11 +12,11 @@ if (!$a) {
     exit;
 }
 
-$baslik = $a['marka'] . ' ' . $a['model'];
+$baslik = bas_harf_buyut($a['marka']) . ' ' . $a['model'];
 require 'ust.php';
 ?>
 <a href="index.php">← Vitrine dön</a>
-<h1 class="mt-3"><?= e($a['marka']) ?> <?= e($a['model']) ?></h1>
+<h1 class="mt-3"><?= e(bas_harf_buyut($a['marka'])) ?> <?= e($a['model']) ?></h1>
 <?php if ($a['resim']): ?>
   <img src="<?= e($a['resim']) ?>" class="img-fluid rounded mb-3" style="max-width:480px" alt="<?= e($baslik) ?>">
 <?php endif; ?>

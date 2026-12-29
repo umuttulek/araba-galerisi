@@ -1,14 +1,16 @@
 <?php
 require 'baglanti.php';
+require 'kayit_dogrula.php';
 $baslik = 'Giriş';
 $mesaj = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $kadi  = trim($_POST['kadi'] ?? '');
-    $sifre = $_POST['sifre'] ?? '';
+    $kadiHam   = trim($_POST['kadi'] ?? '');
+    $kadiTemiz = kullanici_adi_temizle($kadiHam);
+    $sifre     = $_POST['sifre'] ?? '';
 
-    $sorgu = $db->prepare('SELECT * FROM kullanicilar WHERE kadi = ?');
-    $sorgu->execute([$kadi]);
+    $sorgu = $db->prepare('SELECT * FROM kullanicilar WHERE kadi = ? OR kadi = ? LIMIT 1');
+    $sorgu->execute([$kadiTemiz, $kadiHam]);
     $k = $sorgu->fetch();
 
     // Şifreyi SQL'de değil, password_verify ile karşılaştırırız

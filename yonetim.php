@@ -14,7 +14,7 @@ require 'ust.php';
   <?php foreach ($arabalar as $a): ?>
     <tr>
       <td><?= (int)$a['id'] ?></td>
-      <td><?= e($a['marka']) ?> <?= e($a['model']) ?></td>
+      <td><?= e(bas_harf_buyut($a['marka'])) ?> <?= e($a['model']) ?></td>
       <td><?= e($a['yil']) ?></td>
       <td><?= number_format($a['fiyat'], 0, ',', '.') ?> ₺</td>
       <td class="text-end">

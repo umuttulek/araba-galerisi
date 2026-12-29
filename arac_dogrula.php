@@ -2,7 +2,7 @@
 // Formdan gelen araba bilgisini temizler ve denetler. Hata varsa $hatalar dolar.
 function arac_al_ve_dogrula(array $p, array &$hatalar) {
     $a = [
-        'marka'    => trim($p['marka'] ?? ''),
+        'marka'    => bas_harf_buyut($p['marka'] ?? ''),
         'model'    => trim($p['model'] ?? ''),
         'yil'      => (int)($p['yil'] ?? 0),
         'km'       => (int)($p['km'] ?? 0),
